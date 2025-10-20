@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazaar Express - Premium E-Commerce Store</title>
+    <meta name="description" content="Shop high-quality products with fast delivery and secure payments at Bazaar Express.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Embedded CSS - Final Precision Fixes: Perfect Alignment, Zero Gaps */
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --border-radius: 8px;
+            --box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            --transition: all 0.3s ease-in-out;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+ .main-content {
+    flex-grow: 1; /* यह क्लास बची हुई सारी खाली ऊँचाई को भर देगी */
+}
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        a:hover { color: var(--primary-color); }
+        .btn { border-radius: var(--border-radius); font-weight: 500; padding: 0.75rem 1.5rem; transition: var(--transition); border: none; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+        .btn-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
+        .btn-success { background-color: var(--success-color); border-color: var(--success-color); }
+        .btn-warning { background-color: var(--warning-color); border-color: var(--warning-color); color: #000; }
+        .navbar { box-shadow: var(--box-shadow); padding: 1rem 0; z-index: 1030; }
+        .navbar-brand { font-size: 1.5rem; }
+        .navbar-nav .nav-link { margin: 0 0.5rem; font-weight: 500; position: relative; }
+        .navbar-nav .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 50%; background-color: var(--warning-color); transition: var(--transition); }
+        .navbar-nav .nav-link:hover::after { width: 100%; left: 0; }
+        /* Hero Section - Perfect Alignment, No Gaps */
+       /* Hero Section - Perfect Alignment, No Gaps */
+.hero-section { 
+    position: relative; 
+    overflow: hidden; 
+    min-height: 60vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); 
+    color: white; 
+    margin: 0 !important; 
+    padding-top: 5rem !important; /* पिछले समाधान से */
+    padding-bottom: 5rem !important; /* पिछले समाधान से */
+    
+    /* **************** नया बदलाव: 100% चौड़ाई सुनिश्चित करें **************** */
+    width: 100%; /* 100vw की जगह 100% इस्तेमाल करें */
+    left: 0; 
+    right: 0; 
+    /* ******************************************* */
+}
+
+/* हीरो सेक्शन के अंदर मौजूद कंटेंट को केंद्र में रखने के लिए */
+.hero-section .container-fluid { 
+    width: 100%; /* vw की जगह 100% */
+    max-width: 100%; /* vw की जगह 100% */
+    padding: 0 !important; /* कंटेनर की अंदरूनी पैडिंग हटाएं */
+    margin: 0 !important; 
+}
+       
+        .hero-section .row { width: 100vw; margin: 0 !important; padding: 0 1rem; }
+        .hero-section .col-12 { padding: 0; }
+        .hero-section::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            width: 100vw; 
+            height: 100%; 
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23fff"><polygon points="0,100 1000,0 1000,100"/></svg>') no-repeat center/cover; 
+            opacity: 0.1; 
+            animation: wave 20s linear infinite; 
+        }
+        @keyframes wave { 0% { transform: translateX(0); } 100% { transform: translateX(-1000px); } }
+        .hero-section::after { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100%; 
+            background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%), 
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 50%), 
+                        radial-gradient(circle at 40% 40%, rgba(255,255,255,0.15) 0%, transparent 50%); 
+            pointer-events: none; 
+            animation: particles 15s ease-in-out infinite; 
+        }
+        @keyframes particles { 
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; } 
+            50% { transform: scale(1.1) rotate(180deg); opacity: 0.4; } 
+        }
+        .card { border: none; border-radius: var(--border-radius); box-shadow: var(--box-shadow); transition: var(--transition); height: 100%; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .card-img-top { height: 220px; object-fit: cover; border-radius: var(--border-radius) var(--border-radius) 0 0; }
+        .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .card-text { color: #6c757d; font-size: 0.9rem; }
+        .stars i { font-size: 1rem; }
+        section.py-5 i.fa-3x { color: var(--primary-color); }
+        .card-body p { font-style: italic; margin-bottom: 1rem; }
+        .testimonial-card { background: linear-gradient(135deg, var(--light-color), #e9ecef); border-radius: 15px; }
+        .table { margin-top: 1rem; }
+        .table th { background-color: var(--dark-color); color: white; font-weight: 600; }
+        .table td { vertical-align: middle; }
+        .badge { font-size: 0.8rem; }
+        .form-label { font-weight: 500; color: var(--dark-color); }
+        .form-control { border-radius: var(--border-radius); border: 1px solid #dee2e6; padding: 0.75rem; transition: var(--transition); }
+        .form-control:focus { border-color: var(--primary-color); box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25); }
+        .input-group .btn { border-radius: 0 var(--border-radius) var(--border-radius) 0; }
+        .alert { border-radius: var(--border-radius); border: none; }
+        footer { background: linear-gradient(135deg, var(--dark-color), #495057); }
+        .page { display: none; animation: fadeInUp 0.6s ease-out; }
+        .page.active { display: block; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .text-primary-custom { color: var(--primary-color) !important; }
+        .bg-gradient-primary { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); }
+        .shadow-hover:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary-color); }
+        /* Final Mobile Fixes: Products 2-2 Exact */
+        @media (max-width: 768px) { 
+            .hero-section { min-height: 50vh; padding: 1rem 0 !important; margin-top: -2.5rem !important; } 
+            .hero-section h1 { font-size: 1.8rem; } 
+            .hero-section .lead { font-size: 1rem; } 
+            .card-img-top { height: 160px; } 
+            .navbar-nav .nav-link { margin: 0.25rem 0; } 
+            .btn { width: 100%; margin-bottom: 0.5rem; } 
+            .display-3 { font-size: 2rem; } 
+            .hero-section .container-fluid { padding: 0 !important; }
+            /* Strict 2 per row - no space */
+            #productsGrid { --bs-gutter-x: 0 !important; margin: 0 !important; }
+            #productsGrid .col-sm-6 { flex: 0 0 50% !important; max-width: 50% !important; padding: 0 !important; }
+            .card { margin: 0.5rem 0 !important; } /* Line spacing */
+        }
+        @media (max-width: 576px) { 
+            .container { padding-left: 0.25rem; padding-right: 0.25rem; } 
+            h1, .display-3 { font-size: 1.5rem; } 
+            .table { font-size: 0.875rem; }
+            #productsGrid .col-sm-6 { flex: 0 0 100% !important; max-width: 100% !important; } 
+            .hero-section .row { padding: 0 0.5rem; }
+        }
+        .u-mb-10 { margin-bottom: 10px; }
+        .u-mb-20 { margin-bottom: 20px; }
+        .u-mt-10 { margin-top: 10px; }
+        .u-pt-20 { padding-top: 20px; }
+        .u-text-center { text-align: center; }
+        .u-d-block { display: block; }
+        .card-body { padding: 1.5rem; }
+        .lead { font-size: 1.25rem; font-weight: 300; }
+        .display-3 { font-size: 3.5rem; font-weight: 300; line-height: 1.2; }
+        i.fa-3x:hover { transform: scale(1.1); transition: var(--transition); }
+        .table-hover tbody tr:hover { background-color: rgba(102, 126, 234, 0.05); }
+        .btn-outline-primary { border-color: var(--primary-color); color: var(--primary-color); }
+        .btn-outline-primary:hover { background-color: var(--primary-color); color: white; }
+        @media (max-width: 768px) { 
+    #productsGrid { --bs-gutter-x: 0.5rem !important; } /* Small gutter for 2-2 */
+    #productsGrid .col-sm-6, #productsGrid .col-6 { flex: 0 0 50% !important; max-width: 50% !important; padding: 0 0.25rem !important; }
+    .card { margin-bottom: 1rem !important; } /* Line spacing for 2-2 */
+}
+@media (max-width: 576px) { 
+    #productsGrid .col-6 { flex: 0 0 100% !important; max-width: 100% !important; } /* 1 per line on very small */
+}/* End Embedded CSS */
+/* Hero Section Button: Modern Hover Effect */
+.hero-section .btn-light {
+    /* बटन का डिफ़ॉल्ट लुक */
+    border: 2px solid white; 
+    background-color: rgba(255, 255, 255, 0.9); 
+    color: var(--primary-color); 
+    font-weight: 600; 
+    transition: all 0.3s ease-in-out; /* ट्रांजिशन जोड़ें */
+}
+
+.hero-section .btn-light:hover {
+    /* माउस जाने पर लुक */
+    transform: translateY(-5px) scale(1.02); 
+    background-color: white !important; 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    color: var(--secondary-color); 
+}
+    </style>
+</head>
+<body>
+    <!-- Fixed Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#" onclick="showPage('home')"><i class="fas fa-shopping-bag me-2 text-warning"></i>Bazaar Express</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="scrollToSection('products')">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="scrollToSection('about')">About</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('cart')"><i class="fas fa-shopping-cart me-1"></i>Cart (<span id="cartCount">0</span>)</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content - Zero Top Margin on Home -->
+    <div class="container-fluid px-0 main-content" style="padding-top: 56px;">
+    
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <!-- Hero - Perfect Alignment, No Gaps -->
+            <section class="hero-section text-center text-white">
+                <div class="container-fluid px-0">
+                    <div class="row justify-content-center align-items-center h-100">
+                        <div class="col-12 col-md-10 col-lg-8 px-3">
+                            <h1 class="display-3 fw-bold mb-4">Welcome to Bazaar Express!</h1>
+                            <p class="lead mb-4 fs-4">Discover premium products with lightning-fast delivery and unbeatable prices. Shop now and save!</p>
+                            <a href="#products" class="btn btn-light btn-lg px-5 fs-5" onclick="scrollToSection('products')"><i class="fas fa-shopping-cart me-2"></i>Start Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Products - Strict 2-2 Lines, No Gutter Leak -->
+            <section id="products" class="py-5 bg-light">
+                <div class="container">
+                    <h2 class="text-center mb-5">Featured Products</h2>
+                    <div class="row g-0 g-sm-2" id="productsGrid">
+                        <!-- Loaded via JS -->
+                    </div>
+                </div>
+            </section>
+            <!-- Trust Badges -->
+            <section class="py-5">
+                <div class="container">
+                    <div class="row text-center g-4">
+                        <div class="col-md-4">
+                            <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                            <h4>Secure Payments</h4>
+                            <p>SSL encrypted with trusted gateways like Razorpay.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-truck fa-3x text-success mb-3"></i>
+                            <h4>Fast Delivery</h4>
+                            <p>Doorstep delivery in 2-3 days across India.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-undo fa-3x text-info mb-3"></i>
+                            <h4>Easy Returns</h4>
+                            <p>30-day hassle-free returns on all orders.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Testimonials -->
+            <section id="about" class="py-5 bg-white">
+                <div class="container">
+                    <h2 class="text-center mb-5">What Our Customers Say</h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 shadow border-0 testimonial-card">
+                                <div class="card-body text-center p-4">
+                                    <p class="text-muted">"Outstanding quality and super fast shipping! Will shop again."</p>
+                                    <h6 class="fw-bold">Rahul S.</h6>
+                                    <div class="stars"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 shadow border-0 testimonial-card">
+                                <div class="card-body text-center p-4">
+                                    <p class="text-muted">"Easy navigation and secure checkout. Highly recommended!"</p>
+                                    <h6 class="fw-bold">Priya K.</h6>
+                                    <div class="stars"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 shadow border-0 testimonial-card">
+                                <div class="card-body text-center p-4">
+                                    <p class="text-muted">"Great deals and excellent customer support."</p>
+                                    <h6 class="fw-bold">Amit R.</h6>
+                                    <div class="stars"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Newsletter -->
+            <section class="py-5 bg-dark text-white">
+                <div class="container text-center">
+                    <h3 class="mb-3">Subscribe for Exclusive Offers</h3>
+                    <p class="lead mb-4">Get the latest deals delivered to your inbox.</p>
+                    <form class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Enter your email" required>
+                                <button class="btn btn-warning" type="submit">Subscribe</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Product Detail Page -->
+        <div id="productDetail" class="page">
+            <div class="container py-5">
+                <a href="#" class="btn btn-outline-secondary mb-4" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</a>
+                <div class="row g-4" id="productInfo">
+                    <!-- Loaded via JS -->
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <button class="btn btn-primary w-100 fs-5" onclick="addToCart(currentProduct)"><i class="fas fa-cart-plus me-2"></i>Add to Cart</button>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn btn-success w-100 fs-5" onclick="buyNow(currentProduct)"><i class="fas fa-bolt me-2"></i>Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart" class="page">
+            <div class="container py-5">
+                <h1 class="mb-4"><i class="fas fa-shopping-cart me-2 text-primary"></i>Your Shopping Cart</h1>
+                <div id="cartItems" class="row g-3 mb-4">
+                    <!-- Loaded via JS -->
+                </div>
+                <div class="row justify-content-end">
+                    <div class="col-md-4">
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <h5>Total: ₹<span id="cartTotal">0</span></h5>
+                                <button class="btn btn-success w-100" onclick="checkoutFromCart()"><i class="fas fa-credit-card me-2"></i>Proceed to Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="emptyCart" class="text-center u-d-block" style="display: none;">
+                    <i class="fas fa-shopping-cart fa-5x text-muted mb-3"></i>
+                    <h4>Your cart is empty</h4>
+                    <a href="#" class="btn btn-primary" onclick="showPage('home')">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkout" class="page">
+            <div class="container py-5">
+                <h1 class="mb-4"><i class="fas fa-user me-2 text-primary"></i>Delivery Details</h1>
+                <form id="customerForm" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" id="phone" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Full Address *</label>
+                        <textarea class="form-control" id="address" rows="3" required></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">City *</label>
+                        <input type="text" class="form-control" id="city" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Pin Code *</label>
+                        <input type="text" class="form-control" id="pincode" required>
+                    </div>
+                    <div class="col-12">
+                        <h5>Order Summary</h5>
+                        <p>Total: ₹<span id="orderTotal">0</span> (Items: <span id="itemCount">0</span>)</p>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary w-100 fs-5"><i class="fas fa-lock me-2"></i>Proceed to Payment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="payment" class="page">
+            <div class="container py-5">
+                <h1 class="mb-4"><i class="fas fa-credit-card me-2 text-primary"></i>Select Payment Method</h1>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-4">
+                        <button class="btn btn-success w-100 p-4 text-center" onclick="processPayment('gpay')">
+                            <i class="fab fa-google-pay fa-3x mb-2 d-block"></i>
+                            <h5>Google Pay</h5>
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-success w-100 p-4 text-center" onclick="processPayment('phonepe')">
+                            <i class="fas fa-mobile-alt fa-3x mb-2 d-block"></i>
+                            <h5>PhonePe</h5>
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-info w-100 p-4 text-center" onclick="processPayment('cod')">
+                            <i class="fas fa-money-bill-wave fa-3x mb-2 d-block"></i>
+                            <h5>Cash on Delivery</h5>
+                        </button>
+                    </div>
+                </div>
+                <div id="upiInfo" class="mt-5 alert alert-info text-center" style="display:none;">
+                    <h5>UPI Payment Details</h5>
+                    <p><strong>UPI ID:</strong> <span id="upiId">yourupi@paytm</span></p>
+                    <p><strong>Amount:</strong> ₹<span id="totalAmount">0</span></p>
+                    <p class="small">Scan QR or copy ID to complete payment.</p>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="#" class="btn btn-outline-secondary" onclick="showPage('cart')">Back to Cart</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thank You Page -->
+        <div id="thankyou" class="page">
+            <div class="container py-5 text-center">
+                <i class="fas fa-check-circle fa-5x text-success mb-4"></i>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <h1 class="mb-3">Thank You for Your Order!</h1>
+                        <p class="lead">Your order has been placed successfully. We'll notify you via SMS/email when it's shipped.</p>
+                        <p>Order ID: <strong id="orderId">#<span></span></strong></p>
+                        <button class="btn btn-primary fs-5" onclick="showPage('home')"><i class="fas fa-home me-2"></i>Back to Home</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Page -->
+        <div id="admin" class="page">
+            <div class="container py-5">
+                <h1 class="mb-4"><i class="fas fa-cogs me-2 text-primary"></i>Order Management Dashboard</h1>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Products</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noOrders" class="text-center" style="display: none;">
+                    <i class="fas fa-inbox fa-5x text-muted mb-3"></i>
+                    <h4>No orders yet</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Bazaar Express. All rights reserved. | <a href="#" class="text-white">Privacy Policy</a> | <a href="#" class="text-white">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Embedded JS -->
+    <script>
+        let products = [
+            { id: 1, name: 'Smartphone Pro X1', price: 15999, img: 'https://via.placeholder.com/400x300/667eea/ffffff?text=Smartphone+Pro+X1', desc: 'Latest Android flagship with 128GB storage, triple camera, and 5G support. Battery life up to 2 days.', category: 'Electronics' },
+            { id: 2, name: 'Wireless Headphones Elite', price: 2999, img: 'https://via.placeholder.com/400x300/764ba2/ffffff?text=Wireless+Headphones', desc: 'Noise-cancelling over-ear headphones with 30-hour battery and Bluetooth 5.0. Perfect for music lovers.', category: 'Audio' },
+            { id: 3, name: 'Laptop UltraBook', price: 49999, img: 'https://via.placeholder.com/400x300/28a745/ffffff?text=Laptop+UltraBook', desc: 'Lightweight laptop with Intel i7, 16GB RAM, 512GB SSD, and 14-inch FHD display. Ideal for professionals.', category: 'Computers' },
+            { id: 4, name: 'Smart Watch Fitness', price: 7999, img: 'https://via.placeholder.com/400x300/ffc107/000?text=Smart+Watch', desc: 'Fitness tracker with heart rate monitor, GPS, and 7-day battery. Compatible with iOS and Android.', category: 'Wearables' },
+            { id: 5, name: 'Bluetooth Speaker', price: 1999, img: 'https://via.placeholder.com/400x300/ff6b6b/ffffff?text=Bluetooth+Speaker', desc: 'Portable speaker with 10W output, waterproof IPX7, and 12-hour playtime. Great for outdoors.', category: 'Audio' }
+        ];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let currentProduct = null;
+        const myUpi = 'yourupi@paytm';
+
+        function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    
+    // होम पेज लोड होने पर, टॉप पर स्क्रॉल करें, लेकिन Products सेक्शन तक स्क्रॉल न करें।
+    if (pageId === 'home') { 
+        loadProducts(); 
+        window.scrollTo(0, 0); 
+    } else {
+        window.scrollTo(0, 0); 
+    }
+
+    if (pageId === 'cart') loadCart();
+    if (pageId === 'admin') loadAdmin();
+    if (pageId === 'checkout') { updateOrderSummary(); }
+    if (pageId === 'payment') { updatePaymentTotal(); }
+    if (pageId === 'thankyou') { loadLastOrderId(); }
+    updateCartCount();
+}
+        function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
+
+        function loadProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = products.map(p => `
+        <div class="col-lg-3 col-md-6 col-sm-6 col-6">  <!-- col-6 added for xs/mobile 2 per row -->
+            <div class="card h-100 shadow-hover">
+                <img src="${p.img}" class="card-img-top" alt="${p.name}" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">${p.name}</h5>
+                    <p class="card-text text-muted flex-grow-1">${p.desc.substring(0, 80)}...</p>
+                    <p class="fw-bold text-primary fs-5 mb-2">₹${p.price.toLocaleString()}</p>
+                    <button class="btn btn-primary mt-auto" onclick="showProductDetail(${p.id})">View Details</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+        function showProductDetail(id) {
+            currentProduct = products.find(p => p.id === id);
+            if (!currentProduct) return alert('Product not found!');
+            document.getElementById('productInfo').innerHTML = `
+                <div class="col-md-6">
+                    <img src="${currentProduct.img}" class="img-fluid rounded shadow" alt="${currentProduct.name}" style="height: 400px; object-fit: cover;">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-3">${currentProduct.name}</h2>
+                    <p class="text-muted mb-3">${currentProduct.desc}</p>
+                    <h3 class="text-success mb-3">₹${currentProduct.price.toLocaleString()}</h3>
+                    <ul class="list-unstyled">
+                        <li><strong>Category:</strong> ${currentProduct.category}</li>
+                        <li><strong>In Stock:</strong> Yes</li>
+                        <li><strong>Warranty:</strong> 1 Year</li>
+                    </ul>
+                    <hr>
+                    <p class="small text-muted">Free shipping on orders over ₹999. EMI available.</p>
+                </div>
+            `;
+            showPage('productDetail');
+        }
+
+        function addToCart(product) {
+            const existing = cart.find(item => item.id === product.id);
+            if (existing) existing.qty = (existing.qty || 1) + 1;
+            else cart.push({ ...product, qty: 1 });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Added to cart!');
+            showPage('cart');
+        }
+
+        function buyNow(product) {
+            cart = [{ ...product, qty: 1 }];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            showPage('checkout');
+        }
+
+        function loadCart() {
+            const items = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            const emptyEl = document.getElementById('emptyCart');
+            if (cart.length === 0) {
+                items.style.display = 'none';
+                emptyEl.style.display = 'block';
+                totalEl.textContent = '0';
+                return;
+            }
+            items.style.display = 'block';
+            emptyEl.style.display = 'none';
+            let total = 0;
+            items.innerHTML = cart.map((item, i) => {
+                const itemTotal = item.price * (item.qty || 1);
+                total += itemTotal;
+                return `
+                    <div class="col-12">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-3"><img src="${item.img}" class="img-fluid rounded" alt="${item.name}" style="height: 80px; object-fit: cover;"></div>
+                                    <div class="col-md-4"><h6 class="mb-1">${item.name}</h6><small class="text-muted">${item.desc.substring(0, 50)}...</small></div>
+                                    <div class="col-md-2 text-end"><p class="mb-0 fw-bold">₹${itemTotal.toLocaleString()}</p><small class="text-muted">Qty: ${item.qty || 1}</small></div>
+                                    <div class="col-md-3 text-end"><button class="btn btn-outline-danger btn-sm me-2" onclick="removeFromCart(${i})"><i class="fas fa-trash"></i> Remove</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            totalEl.textContent = total.toLocaleString();
+        }
+
+        function removeFromCart(index) {
+            if (confirm('Remove this item?')) {
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+                updateCartCount();
+            }
+        }
+
+        function checkoutFromCart() {
+            if (cart.length === 0) return alert('Your cart is empty!');
+            showPage('checkout');
+        }
+
+        function updateOrderSummary() {
+            const total = cart.reduce((sum, item) => sum + (item.price * (item.qty || 1)), 0);
+            document.getElementById('orderTotal').textContent = total.toLocaleString();
+            document.getElementById('itemCount').textContent = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+        }
+
+        function updatePaymentTotal() {
+            const total = orders[orders.length - 1]?.total || 0;
+            document.getElementById('totalAmount').textContent = total.toLocaleString();
+            document.getElementById('upiId').textContent = myUpi;
+        }
+
+        function loadLastOrderId() {
+            const lastOrder = orders[orders.length - 1];
+            if (lastOrder) document.querySelector('#orderId span').textContent = lastOrder.id;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('customerForm');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const customer = {
+                        name: document.getElementById('name').value,
+                        phone: document.getElementById('phone').value,
+                        address: document.getElementById('address').value,
+                        city: document.getElementById('city').value,
+                        pincode: document.getElementById('pincode').value
+                    };
+                    if (!customer.name || !customer.phone || !customer.address || !customer.city || !customer.pincode) return alert('Please fill all fields!');
+                    const total = cart.reduce((sum, item) => sum + (item.price * (item.qty || 1)), 0);
+                    const order = { id: Date.now(), customer, items: [...cart], total, status: 'Pending', date: new Date().toISOString() };
+                    orders.push(order);
+                    localStorage.setItem('orders', JSON.stringify(orders));
+                    cart = [];
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+                    updatePaymentTotal();
+                    showPage('payment');
+                });
+            }
+            const newsForm = document.querySelector('#home form');
+            if (newsForm) newsForm.addEventListener('submit', (e) => { e.preventDefault(); alert('Subscribed!'); });
+        });
+
+        function processPayment(type) {
+            const total = orders[orders.length - 1]?.total || 0;
+            if (type === 'cod') alert('Cash on Delivery selected! Payment on delivery.');
+            else {
+                document.getElementById('upiInfo').style.display = 'block';
+                alert(`${type.toUpperCase()} selected. Use UPI details.`);
+            }
+            setTimeout(() => showPage('thankyou'), 3000);
+        }
+
+        function loadAdmin() {
+            const tbody = document.getElementById('ordersTable');
+            const noOrders = document.getElementById('noOrders');
+            if (orders.length === 0) {
+                tbody.style.display = 'none';
+                noOrders.style.display = 'block';
+                return;
+            }
+            tbody.style.display = 'table-row-group';
+            noOrders.style.display = 'none';
+            tbody.innerHTML = orders.map(o => {
+                const itemsList = o.items.map(item => `${item.name} (x${item.qty || 1})`).join(', ');
+                const statusClass = o.status === 'Shipped' ? 'bg-success' : 'bg-warning';
+                return `
+                    <tr>
+                        <td>#${o.id}</td>
+                        <td>${o.customer.name}<br><small class="text-muted">${o.customer.phone}</small></td>
+                        <td><small>${itemsList}</small></td>
+                        <td>₹${o.total.toLocaleString()}</td>
+                        <td><span class="badge ${statusClass}">${o.status}</span></td>
+                        <td>${o.status === 'Pending' ? `<button class="btn btn-sm btn-success" onclick="confirmOrder(${o.id})"><i class="fas fa-truck me-1"></i>Ship</button>` : `<span class="text-success"><i class="fas fa-check"></i> Shipped</span>`}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function confirmOrder(id) {
+            const order = orders.find(o => o.id === id);
+            if (order && order.status === 'Pending') {
+                order.status = 'Shipped';
+                localStorage.setItem('orders', JSON.stringify(orders));
+                loadAdmin();
+                alert(`Order #${id} shipped!`);
+            }
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
